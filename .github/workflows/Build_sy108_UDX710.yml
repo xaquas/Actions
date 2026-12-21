@@ -10,6 +10,9 @@ on:
         default: false
         type: boolean
 
+permissions:
+  contents: write
+
 env:
   REPO_URL: https://github.com/immortalwrt/immortalwrt
   REPO_BRANCH: master
@@ -246,6 +249,7 @@ jobs:
       run: |
         set +e
         # 兼容：启动文件若上传在仓库根目录，自动归位到机型目录
+        mkdir -p "sy108-oem/dorado"
         for f in splloader.bin sml.bin; do
           if [ ! -f "sy108-oem/dorado/$f" ] && [ -f "$f" ]; then
             cp -f "$f" "sy108-oem/dorado/$f"
