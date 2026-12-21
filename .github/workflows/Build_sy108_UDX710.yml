@@ -245,6 +245,12 @@ jobs:
         UBOOT_IMAGE: udx710-boot:build
       run: |
         set +e
+        # 兼容：启动文件若上传在仓库根目录，自动归位到机型目录
+        for f in splloader.bin sml.bin; do
+          if [ ! -f "sy108-oem/dorado/$f" ] && [ -f "$f" ]; then
+            cp -f "$f" "sy108-oem/dorado/$f"
+          fi
+        done
         MODELS="${MODELS:-dorado}"
         base=""
         for m in $MODELS; do
