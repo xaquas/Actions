@@ -378,7 +378,7 @@ jobs:
       env:
         GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: |
-        WF="${GITHWORKFLOW_REF%%@*}"; WF="${WF##*/}"
+        WF="${GITHUB_WORKFLOW_REF%%@*}"; WF="${WF##*/}"
         gh run list -w "$WF" --status=completed --limit=1000 \
           --json databaseId --jq ".[].databaseId | select(. != $GITHUB_RUN_ID)" |
         while read -r id; do
