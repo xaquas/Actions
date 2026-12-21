@@ -188,9 +188,9 @@ jobs:
       id: tag
       if: always() && !cancelled()
       run: |
-        TAG="SY108-$(date +"%Y.%m.%d-%H%M")"
+        TAG="SY108-dorado-$(date +"%Y.%m.%d-%H%M")"
         echo "release_tag=$TAG" >> $GITHUB_OUTPUT
-        echo "release_name=SY108 华为5G通讯壳 ImmortalWrt 固件 (UDX710) $TAG" >> $GITHUB_OUTPUT
+        echo "release_name=Hi-SOYEADorado UDX710 ImmortalWrt 固件 $TAG" >> $GITHUB_OUTPUT
 
         mkdir -p firmware
         cp -f "$FIRMWARE_DIR/sysupgrade.bin" firmware/sysupgrade.bin 2>/dev/null || true
@@ -245,7 +245,7 @@ jobs:
         UBOOT_IMAGE: udx710-boot:build
       run: |
         set +e
-        MODELS="${MODELS:-p50pro m50p m50rs}"
+        MODELS="${MODELS:-dorado}"
         base=""
         for m in $MODELS; do
           if [ -f "sy108-oem/$m/splloader.bin" ] && [ -f "sy108-oem/$m/sml.bin" ]; then
@@ -378,7 +378,7 @@ jobs:
       env:
         GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: |
-        WF="${GITHUB_WORKFLOW_REF%%@*}"; WF="${WF##*/}"
+        WF="${GITHWORKFLOW_REF%%@*}"; WF="${WF##*/}"
         gh run list -w "$WF" --status=completed --limit=1000 \
           --json databaseId --jq ".[].databaseId | select(. != $GITHUB_RUN_ID)" |
         while read -r id; do
